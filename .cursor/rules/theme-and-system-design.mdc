@@ -1,0 +1,23 @@
+---
+description: Tailwind 4, shadcn, shadcn/themes; use theme variables, avoid inline styles
+globs: "**/*.tsx,**/*.css"
+alwaysApply: false
+---
+
+# Theme and System Design
+
+This project uses **Tailwind 4**, **shadcn**, and **shadcn/themes** (tweakcn/Supabase template). Use a Supabase-style design approach:
+
+- **Reuse theme properties** instead of specifying colors directly (e.g. `bg-background`, `text-foreground`, `border-border`).
+- **Prefer theme variables** as much as possible; avoid inline styling.
+- **Respect suggestCanonicalClasses** for best practices when suggested.
+
+```tsx
+// ❌ BAD – hardcoded colors
+<div className="bg-[#0a0a0a] text-[#fafafa]" />
+
+// ✅ GOOD – theme variables
+<div className="bg-background text-foreground" />
+```
+
+Keep styling in classes and theme; avoid `style={{ ... }}` for colors and layout.

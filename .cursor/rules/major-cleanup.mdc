@@ -1,0 +1,13 @@
+---
+description: Major cleanup steps – depcheck, ts-prune, unimported, tsc (for TS subprojects)
+alwaysApply: false
+---
+
+# Major Cleanup
+
+When performing a major cleanup on a TypeScript subproject (e.g. `mcp-supabase-server/`), run in order:
+
+1. **`npx depcheck`** – find unused dependencies
+2. **`npx ts-prune`** – find unused exports
+3. **`npx unimported`** – find unused files/imports
+4. **`npx tsc`** – ensure no type errors

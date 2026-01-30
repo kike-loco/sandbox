@@ -1,0 +1,16 @@
+---
+description: Prefer lodash for operations where it fits
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# Lodash Usage
+
+Use lodash for as many operations as possible when it improves readability or correctness (e.g. deep clone, debounce, groupBy, merge).
+
+```typescript
+// Prefer lodash for non-trivial logic
+import { debounce, groupBy, cloneDeep } from "lodash";
+```
+
+Use named imports for tree-shaking. Prefer lodash over hand-written utils for complex object/array operations.

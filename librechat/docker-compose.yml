@@ -1,0 +1,76 @@
+# LibreChat with Ollama (host) + MCP server (host)
+# Run from this directory: docker compose up -d
+# Access: http://localhost:3080 (use 3080 to avoid /auth 404)
+
+services:
+  api:
+    container_name: librechat
+    image: ghcr.io/danny-avila/librechat:latest
+    ports:
+      - "3080:3080"
+    depends_on:
+      - mongodb
+      - rag_api
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3080
+      - MONGO_URI=mongodb://mongodb:27017/LibreChat
+      - MEILI_HOST=http://meilisearch:7700
+      - RAG_PORT=8000
+      - RAG_API_URL=http://rag_api:8000
+    volumes:
+      - ./.env:/app/.env
+      - ./librechat.yaml:/app/librechat.yaml
+      - ./images:/app/client/public/images
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+
+  mongodb:
+    container_name: librechat-mongodb
+    image: mongo:8.0.17
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+    command: mongod --noauth
+
+  meilisearch:
+    container_name: librechat-meilisearch
+    image: getmeili/meilisearch:v1.12.3
+    restart: always
+    environment:
+      - MEILI_HOST=http://meilisearch:7700
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY:-change-me-in-production}
+    volumes:
+      - meili_data:/meili_data
+
+  vectordb:
+    container_name: librechat-vectordb
+    image: pgvector/pgvector:0.8.0-pg15-trixie
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    restart: always
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  rag_api:
+    container_name: librechat-rag_api
+    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest
+    environment:
+      - DB_HOST=vectordb
+      - RAG_PORT=8000
+    restart: always
+    depends_on:
+      - vectordb
+
+volumes:
+  mongodb_data:
+  meili_data:
+  pgdata:

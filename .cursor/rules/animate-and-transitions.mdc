@@ -1,0 +1,13 @@
+---
+description: Make UI feel animated; use CSS or libraries; transitions should be graceful
+globs: "**/*.tsx,**/*.css"
+alwaysApply: false
+---
+
+# Animate and UI Transitions
+
+- **Feel alive**: Prefer elements that feel animated or alive. Use CSS (transitions, keyframes) or animation libraries for better performance.
+- **Graceful visibility**: User interactions and elements that toggle visibility should appear and disappear gracefully.
+- **Smooth layout**: When pushing or shifting content, do it smoothly (e.g. `transition-all`, layout animations).
+
+Prefer **tw-animate-css** and CSS-based animations over heavy JS animation where possible. Keep motion subtle and purposeful.

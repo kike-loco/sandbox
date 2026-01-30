@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+*.log
+*.pid
+
+# MCP server runtime
+.mcp.pid
+.mcp.log
+mcp-supabase-server/mcp.log
+mcp-supabase-server/mcp.pid

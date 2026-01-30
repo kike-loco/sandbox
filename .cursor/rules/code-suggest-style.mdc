@@ -1,0 +1,8 @@
+---
+description: For code suggestions, only suggest the part to be modified, not whole files
+alwaysApply: true
+---
+
+# Code Suggest Style
+
+When suggesting code changes, only suggest the **part to be modified** (e.g. a function, block, or component slice), not whole files. Use clear context so the change can be applied in place.

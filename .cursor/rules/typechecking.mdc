@@ -1,0 +1,24 @@
+---
+description: Never use any; use unknown when type cannot be inferred
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# Typechecking
+
+Never use `any` as a type. Use `unknown` when the type cannot be inferred, then narrow safely.
+
+```typescript
+// ❌ BAD
+const parse = (data: any) => data.value;
+
+// ✅ GOOD
+const parse = (data: unknown): string => {
+  if (typeof data === "object" && data !== null && "value" in data) {
+    return (data as { value: string }).value;
+  }
+  throw new Error("Invalid shape");
+};
+```
+
+Use type guards, `typeof`, or validation (e.g. Zod) to narrow `unknown` before use.

@@ -1,0 +1,11 @@
+{
+  "name": "sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP Supabase proxy and related tooling",
+  "scripts": {
+    "mcp": "npm run build && node mcp-supabase-server/dist/index.js",
+    "mcp:dev": "npx tsx mcp-supabase-server/src/index.ts",
+    "build": "npm run build --prefix mcp-supabase-server"
+  }
+}

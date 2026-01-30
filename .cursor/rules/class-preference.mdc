@@ -1,0 +1,28 @@
+---
+description: Use classes for abstractions (AI, API, GraphQL, etc.)
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# Class Preference
+
+Use classes for abstractions such as:
+
+- AI / LLM clients
+- API clients and services
+- GraphQL mutations and queries
+- Other stateful or configurable services
+
+```typescript
+// ✅ GOOD – class as abstraction
+class ApiClient {
+  constructor(private baseUrl: string) {}
+  async get<T>(path: string): Promise<T> { /* ... */ }
+}
+
+class GraphQLService {
+  async mutate<T>(query: string, variables?: object): Promise<T> { /* ... */ }
+}
+```
+
+Prefer classes over loose functions when the logic is cohesive and benefits from shared state or configuration.

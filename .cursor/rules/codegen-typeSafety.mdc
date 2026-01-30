@@ -1,0 +1,14 @@
+---
+description: Use codegen (Apollo, Supabase, etc.) for types from SQL/API instead of hand-written types
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# Codegen Type Safety
+
+This repo uses **Supabase DB**. When possible, use codegen to infer types from your API or SQL schema instead of defining data structures by hand.
+
+- **Supabase DB**: Use a type-generation tool (e.g. `supabase gen types typescript`) to generate TypeScript types from your Supabase schema. There is also an **MCP** available to get the DB structure—use it when you need the current schema or table definitions.
+- **GraphQL**: Use Apollo Codegen or GraphQL Code Generator for queries/mutations and schema types.
+
+Prefer generated types so they stay in sync with the backend; only add manual types when codegen is not available for that source.

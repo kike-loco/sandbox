@@ -1,0 +1,21 @@
+---
+description: Use arrow function syntax for all functions
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# Function Preference
+
+Use arrow function syntax for all functions.
+
+```typescript
+// ❌ BAD
+function handleClick() {}
+function fetchUser(id: string) {}
+
+// ✅ GOOD
+const handleClick = () => {};
+const fetchUser = (id: string) => {};
+```
+
+For component props and callbacks, prefer arrow functions for consistency.
