@@ -28,4 +28,4 @@ See **mcp-supabase-server/README.md** for env (.env), LibreChat setup, and tools
 
 ## Other
 
-- **librechat/** — Docker Compose for LibreChat (Ollama + MCP on host)
+- **librechat/** — Docker Compose for LibreChat (Ollama + MCP on host). It is configured to use **Ollama** on the host (no API key). To use an external LLM instead, set the provider’s API key in `librechat/.env` (e.g. `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) or add a custom endpoint in `librechat/librechat.yaml`; see **librechat/README.md**.

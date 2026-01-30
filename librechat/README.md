@@ -2,8 +2,13 @@
 
 Runs LibreChat with:
 
-- **Ollama** at `http://host.docker.internal:11434` (local)
+- **Ollama** at `http://host.docker.internal:11434` (local) — no API key required
 - **MCP server** (mcp-supabase-server) at `http://host.docker.internal:3100/mcp`
+
+## LLM: Ollama vs external API
+
+- **Ollama (default):** The stack is configured to use Ollama on the host. Ensure Ollama is running; no API key is needed.
+- **External LLM (OpenAI, Anthropic, etc.):** Set the provider’s API key in **`librechat/.env`**, e.g. `OPENAI_API_KEY=sk-...` or `ANTHROPIC_API_KEY=sk-ant-...`. Restart with `docker compose up -d`. You can also add a custom endpoint in **`librechat/librechat.yaml`** under `endpoints.custom` (see [LibreChat docs](https://librechat.ai/docs/configuration/endpoints)).
 
 ## Prerequisites
 
